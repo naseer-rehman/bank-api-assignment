@@ -1,5 +1,9 @@
 package com.example.bank.service;
 
+import com.example.bank.exception.AccountNotFoundException;
+import com.example.bank.exception.InsufficientFundsException;
+import com.example.bank.exception.InvalidTransactionException;
+import com.example.bank.exception.TransactionNotFoundException;
 import com.example.bank.model.entities.Account;
 import com.example.bank.model.entities.Transaction;
 import com.example.bank.repository.AccountRepository;
@@ -25,29 +29,29 @@ public class TransactionService {
     @Transactional
     public Transaction transfer(Long fromAccountId, Long toAccountId, BigDecimal amount) {
         if (fromAccountId.equals((toAccountId))) {
-            throw new IllegalArgumentException("Cannot transfer to the same account");
+            throw new InvalidTransactionException("Cannot transfer to the same account");
         }
 
         if (amount.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Cannot transfer a negative amount");
+            throw new InvalidTransactionException("Cannot transfer a negative amount");
         }
 
         Optional<Account> fromAccountSearchResult = accountRepository.findById(fromAccountId);
         Optional<Account> toAccountSearchResult = accountRepository.findById(toAccountId);
 
         if (fromAccountSearchResult.isEmpty()) {
-            throw new IllegalArgumentException("Source account does not exist");
+            throw new AccountNotFoundException(fromAccountId);
         }
 
         if (toAccountSearchResult.isEmpty()) {
-            throw new IllegalArgumentException("Destination account does not exist");
+            throw new AccountNotFoundException(toAccountId);
         }
 
         Account fromAccount = fromAccountSearchResult.get();
         Account toAccount = toAccountSearchResult.get();
 
         if (fromAccount.getBalance().compareTo(amount) < 0) {
-            throw new IllegalArgumentException("Insufficient funds");
+            throw new InsufficientFundsException("Insufficient funds");
         }
 
         fromAccount.subtractBalance(amount);
@@ -73,7 +77,7 @@ public class TransactionService {
     public Transaction getTransaction(Long id) {
         Optional<Transaction> transactionSearchResult = transactionRepository.findById(id);
         if (transactionSearchResult.isEmpty()) {
-            throw new IllegalArgumentException("Transaction not found");
+            throw new TransactionNotFoundException(id);
         }
         return transactionSearchResult.get();
     }
@@ -81,7 +85,7 @@ public class TransactionService {
     public List<Transaction> getTransactionHistoryForAccount(Long accountId) {
         Optional<Account> accountSearchResult = accountRepository.findById(accountId);
         if (accountSearchResult.isEmpty()) {
-            throw new IllegalArgumentException("Account not found");
+            throw new AccountNotFoundException(accountId);
         }
         return transactionRepository.findTransactionHistoryForAccount(accountId);
     }

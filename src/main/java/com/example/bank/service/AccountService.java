@@ -1,5 +1,6 @@
 package com.example.bank.service;
 
+import com.example.bank.exception.AccountNotFoundException;
 import com.example.bank.model.entities.Account;
 import com.example.bank.repository.AccountRepository;
 import org.springframework.stereotype.Service;
@@ -27,7 +28,7 @@ public class AccountService {
     public Account getAccount(Long id) {
         Optional<Account> result = accountRepository.findById(id);
         if (result.isEmpty()) {
-            throw new IllegalArgumentException("Account not found");
+            throw new AccountNotFoundException(id);
         }
         return result.get();
     }
