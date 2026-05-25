@@ -1,13 +1,12 @@
 package com.example.bank.repository;
 
-import com.example.bank.model.Account;
-import com.example.bank.model.Transaction;
+import com.example.bank.model.entities.Account;
+import com.example.bank.model.entities.Transaction;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.math.BigDecimal;
-import java.math.BigInteger;
 import java.time.Instant;
 
 import static org.assertj.core.api.Assertions.assertThat;

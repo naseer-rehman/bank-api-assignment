@@ -1,6 +1,6 @@
 package com.example.bank.service;
 
-import com.example.bank.model.Account;
+import com.example.bank.model.entities.Account;
 import com.example.bank.repository.AccountRepository;
 import org.springframework.stereotype.Service;
 

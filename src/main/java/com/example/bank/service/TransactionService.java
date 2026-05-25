@@ -1,7 +1,7 @@
 package com.example.bank.service;
 
-import com.example.bank.model.Account;
-import com.example.bank.model.Transaction;
+import com.example.bank.model.entities.Account;
+import com.example.bank.model.entities.Transaction;
 import com.example.bank.repository.AccountRepository;
 import com.example.bank.repository.TransactionRepository;
 import org.springframework.stereotype.Service;
@@ -66,13 +66,23 @@ public class TransactionService {
         return transactionRepository.save(transaction);
     }
 
+    public List<Transaction> getAllTransactions() {
+        return transactionRepository.findAll();
+    }
+
+    public Transaction getTransaction(Long id) {
+        Optional<Transaction> transactionSearchResult = transactionRepository.findById(id);
+        if (transactionSearchResult.isEmpty()) {
+            throw new IllegalArgumentException("Transaction not found");
+        }
+        return transactionSearchResult.get();
+    }
+
     public List<Transaction> getTransactionHistoryForAccount(Long accountId) {
         Optional<Account> accountSearchResult = accountRepository.findById(accountId);
         if (accountSearchResult.isEmpty()) {
             throw new IllegalArgumentException("Account not found");
         }
-
-        Account account = accountSearchResult.get();
         return transactionRepository.findTransactionHistoryForAccount(accountId);
     }
 }

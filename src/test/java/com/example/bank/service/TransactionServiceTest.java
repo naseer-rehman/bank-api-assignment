@@ -1,7 +1,7 @@
 package com.example.bank.service;
 
-import com.example.bank.model.Account;
-import com.example.bank.model.Transaction;
+import com.example.bank.model.entities.Account;
+import com.example.bank.model.entities.Transaction;
 import com.example.bank.repository.AccountRepository;
 import com.example.bank.repository.TransactionRepository;
 import org.junit.jupiter.api.Test;

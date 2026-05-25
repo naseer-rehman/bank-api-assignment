@@ -1,6 +1,6 @@
 package com.example.bank.repository;
 
-import com.example.bank.model.Account;
+import com.example.bank.model.entities.Account;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
